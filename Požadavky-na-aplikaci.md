@@ -4,7 +4,7 @@
 Aplikace zobrazí uživateli metronom. Uživatel má možnost si zvolit rychlost, postupné zrychlování a zapnout či vypnout metronom.
 
 ## FP-002 Akordy
-Aplikace zobrazí uživateli akordy, uživatel má možnost nastavit si naladění vlastních strun, *uložit toto nastavení,* vybrat si nějakou podmnožinu která bude zobrazena a přepínat mezi přednastavenými laděním (sopránové, baritonové...).
+Aplikace zobrazí uživateli akordy, uživatel má možnost nastavit si naladění vlastních strun, *uložit toto nastavení*, přepínat mezi přednastavenými laděním (sopránové, baritonové...) a vybrat si nějakou podmnožinu akordů, která bude zobrazena.
 
 ## FP-003 Strumming pattern
 ### FP-003-1 Vyhledávání
@@ -27,7 +27,7 @@ Aplikace zobrazí uživateli katalog písní, uživatel může filtrovat dle obt
 *Přihlášený uživatel může filtrovat ještě podle oblíbených.*
 
 ### FP-005-2 Zobrazení
-Aplikace zobrazí uživateli píseň, s textem, akordy, strumming patternem dle **FP-003-2**. Uživatel má možnost prokliku na přechytávání akordů dle **FP-004-2**.
+Aplikace zobrazí uživateli text písně, akordy a strumming pattern dle **FP-003-2**. Uživatel má možnost prokliku na přechytávání akordů dle **FP-004-2** a případně odkaz na přehrání písně na serveru třetí strany (např. youtube, spotify).
 
 ## *FP-006 Registrace*
 *Aplikace vytvoří nový učet uživatele.*
@@ -44,17 +44,12 @@ Aplikace odhlásí uživatele.
 ## FP-201 Vytvoření písně
 Aplikace umožňuje uživateli vytvořit nový záznam o písni.
 
-## FP-201 Úprava písně
-Aplikace umožňuje uživateli upravit exitující záznam o písni.
+## FP-202 Úprava písně
+Aplikace umožňuje uživateli upravit existující záznam o písni.
 
-# Uživatelské role
+# Nefunkční požadavky
+## NP-001 Webová aplikace
+Aplikace bude dostupná přes webové rozhraní. Webové rozhraní bude poskytovat podporu pro prohlížeče Mozilla Firefox a Google Chrome a to verze staré maximálně roku. Aplikace bude responzivní, tedy se bude adaptovat na velikost displaye uživatele a podporovat dané prohlížeče na mobilních telefonech. Dále bude SEO-friendly, tedy splňovat všechny náležitosti pro vyhledávače.
 
-## Uživatel
-Běžný uživatel který se chce naučit hrát na ukulele nebo využít jinou funkcionalitu aplikace. Může použít metronom, učit se přechytávat akordy, akordy nebo celou písničku.
-*Možnost se registrovat*
-
-## *Přihlášený uživatel*
-*To samé jako uživatel, plus možnost se přihlásit, ukládat oblíbené písničky, přechytávání akordů. Dále má možnost si nastaveit ladění vlastního ukulele, na což aplikace reaguje tak, že všude kde budou zobrazeny akordy, jmenovitě FP-002, FP-004-1, FP-004-2, tak má možnost přepnout mezi vlastním nastavením a výchozím.*
-
-## Administrátor
-To samé jako přihlášený uživatel, plus možnost editovat písničky (akordy, strumming pattern, odkaz na ukázku).
+## NP-002 API
+Aplikace bude vystavovat soukromé API a to ve formátu GraphQL a REST.
