@@ -54,15 +54,15 @@ Případ užití umožní uživateli vyhledávat akordy, strumming patterny a p�
 ### HS: Vyhledávání
 1. Scénář začne, když uživatel klikne do vyhledávacího pole nebo vyhledávací pole získá focus.
 2. Aplikace zobrazí uživateli našeptávač, který bude rozdělen na 3 části:
- 2.1. Část s akordy
- - Zobrazuje výsledky podle **Alg.1**
- - Bude zobrazovat maximálně 3 nejlepší výsledky
- 2.2. Část se strumming patterny
- - Zobrazuje výsledky podle **Alg.2**
- - Bude zobrazovat maximálně 3 nejlepší výsledky
- 2.3. Část s písněmi
- - Zobrazuje výsledky podle **Alg.3**
- - Bude zobrazovat maximálně 5 nejlepších výsledků
+   1. Část s akordy
+     - Zobrazuje výsledky podle **Alg.1**
+     - Bude zobrazovat maximálně 3 nejlepší výsledky
+   2. Část se strumming patterny
+     - Zobrazuje výsledky podle **Alg.2**
+     - Bude zobrazovat maximálně 3 nejlepší výsledky
+   3. Část s písněmi
+     - Zobrazuje výsledky podle **Alg.3**
+     - Bude zobrazovat maximálně 5 nejlepších výsledků
 3. Pokud uživatel klikne na položku v našeptávači, tak bude přesměrován na příslušnou adresu a scénář končí.
 4. Pokud uživatel klikne mimo našeptávač a nebo vyhledávací pole ztratí focus, pak se našeptávač skryje a scénář končí.
 5. Pokud uživatel potvrdí vyhledávání (např. zmáčknutím tlačítka *enter*), pak je uživatel přesměrován na stránku vyhledávání a scénář končí.
