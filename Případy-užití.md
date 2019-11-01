@@ -12,7 +12,7 @@ To samé jako přihlášený uživatel, plus možnost editovat písničky (akord
 
 # Případy užití (Use cases)
 
-## Ovládání metronomu
+## UC-01: Ovládání metronomu
 Případ užití umožňuje uživateli nastavovat parametry metronomu a ovládat ho. Mezi parametry patří tempo a způsob ukazování tempa (zvuková signalizace, blikání, odpočet, nebo vybrace na telefonu).
 ### HS: Zapnutí metronomu
 1. Scénař začne když uživatel klikne na tlačítko "Start"
@@ -25,7 +25,7 @@ Případ užití umožňuje uživateli nastavovat parametry metronomu a ovládat
 2. Aplikace vypne metronom.
 3. Tlačitko "Stop" se změní na tlačítko "Start" a scénář končí.
 
-## Výběru akordů
+## UC-02: Výběru akordů
 Případ užití umožní uživateli vyhledávat akordy, přepínat mezi přednastavenými laděními ukulele (sopranové, baritonové) nebo si nastavit svoje vlastní. *Pokud je uživatel přihlášen, pak má možnost si toto nastavení uložit jako svoje výchozí.*
 
 ### HS: Vyhledání akordu
@@ -44,10 +44,11 @@ Případ užití umožní uživateli vyhledávat akordy, přepínat mezi předna
 5. Vrátí vyfiltrované výsledky.
 
 
-## Výuka strumming patternů
+## UC-03 Výuka strumming patternů
  
+## UC-04
 
-## Vyhledávání
+## UC-05: Vyhledávání
 Případ užití umožní uživateli vyhledávat akordy, strumming patterny a písně dle jejich jména nebo autora.
 
 ### HS: Vyhledávání
@@ -71,7 +72,7 @@ Případ užití umožní uživateli vyhledávat akordy, strumming patterny a p�
 ### Alg.3
 
 
-## Správa písně
+## UC-06: Správa písně
 Případ užití umožňuje moderátorovi vytvořit novou píseň, případně upravit již existující.
 ### HS: vytvoření
 ### AS01: editace
