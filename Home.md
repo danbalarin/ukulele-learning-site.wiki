@@ -1,1 +1,1 @@
-Welcome to the ukulele-learning-site wiki!
+# This wiki is for software analysis, written completely in Czech :czech_republic: 
