@@ -1,3 +1,37 @@
+# Obsah
+- [Uživatelské role](#u%c5%beivatelsk%c3%a9-role)
+  - [Uživatel](#u%c5%beivatel)
+  - [*Přihlášený uživatel*](#p%c5%99ihl%c3%a1%c5%a1en%c3%bd-u%c5%beivatel)
+  - [Moderátor](#moder%c3%a1tor)
+- [Případy užití (Use cases)](#p%c5%99%c3%adpady-u%c5%beit%c3%ad-use-cases)
+  - [UC-01: Metronom](#uc-01-metronom)
+    - [HS: Zobrazení metronomu](#hs-zobrazen%c3%ad-metronomu)
+    - [AS01: Zapnutí metronomu](#as01-zapnut%c3%ad-metronomu)
+    - [AS02: Vypnutí metronomu](#as02-vypnut%c3%ad-metronomu)
+  - [UC-02: Výuka akordů](#uc-02-v%c3%bduka-akord%c5%af)
+    - [HS: Zobrazení akordů](#hs-zobrazen%c3%ad-akord%c5%af)
+    - [AS01: Vyhledání akordu](#as01-vyhled%c3%a1n%c3%ad-akordu)
+    - [AS02: Přepnutí ladění podle přednastavené hodnoty](#as02-p%c5%99epnut%c3%ad-lad%c4%9bn%c3%ad-podle-p%c5%99ednastaven%c3%a9-hodnoty)
+    - [Alg.1](#alg1)
+  - [UC-03 Výuka strumming patternů](#uc-03-v%c3%bduka-strumming-pattern%c5%af)
+    - [HS: Zobrazení výuky strumming patternů](#hs-zobrazen%c3%ad-v%c3%bduky-strumming-pattern%c5%af)
+    - [AS01: Výběr strumming patternu](#as01-v%c3%bdb%c4%9br-strumming-patternu)
+    - [AS02: Synchronizace a zvýraňování](#as02-synchronizace-a-zv%c3%bdra%c5%88ov%c3%a1n%c3%ad)
+  - [UC-04 Výuka písní](#uc-04-v%c3%bduka-p%c3%adsn%c3%ad)
+    - [HS: Zobrazení stránky písně](#hs-zobrazen%c3%ad-str%c3%a1nky-p%c3%adsn%c4%9b)
+    - [AS01: Zapnutí automatického odsouvání](#as01-zapnut%c3%ad-automatick%c3%a9ho-odsouv%c3%a1n%c3%ad)
+    - [AS02: Vypnutí automatického odsouvání](#as02-vypnut%c3%ad-automatick%c3%a9ho-odsouv%c3%a1n%c3%ad)
+  - [UC-05 Vyhledávání](#uc-05-vyhled%c3%a1v%c3%a1n%c3%ad)
+    - [HS: Vyhledávání](#hs-vyhled%c3%a1v%c3%a1n%c3%ad)
+    - [Alg.1](#alg1-1)
+    - [Alg.2](#alg2)
+    - [Alg.3](#alg3)
+  - [UC-06: Správa písně](#uc-06-spr%c3%a1va-p%c3%adsn%c4%9b)
+    - [HS: Zobrazení podrobností](#hs-zobrazen%c3%ad-podrobnost%c3%ad)
+    - [AS01: Vytvoření](#as01-vytvo%c5%99en%c3%ad)
+    - [AS02: Editace](#as02-editace)
+    - [Alg: Validace](#alg-validace)
+
 # Uživatelské role
 
 ## Uživatel
@@ -89,7 +123,7 @@ Název výstupu     |Typ            |Popis
 ------------------|---------------|---------------
 
 
-### HS:
+### HS: Zobrazení výuky strumming patternů
 1. Scénář začne po přechodu na stránku s výukou strumming patternů.
 2. Aplikace zobrazí uživateli stránku s výukou strumming patternů.
 3. Aplikace zobrazí uživateli komponentu z **UC-01**.
@@ -119,7 +153,7 @@ Název výstupu     |Typ            |Popis
 ------------------|---------------|---------------
 
 
-### HS:
+### HS: Zobrazení stránky písně
 1. Scénář začne po přechodu na stránku písničky.
 2. Aplikace zobrazí komponentu z **UC-03**
   - Nastaví strumming pattern, akordy a tempo dle písničky a znemožní editaci těchto paramterů.
