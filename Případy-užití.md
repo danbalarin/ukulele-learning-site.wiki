@@ -12,27 +12,59 @@ To samé jako přihlášený uživatel, plus možnost editovat písničky (akord
 
 # Případy užití (Use cases)
 
-## UC-01: Ovládání metronomu
+## UC-01: Metronom
 Případ užití umožňuje uživateli nastavovat parametry metronomu a ovládat ho. Mezi parametry patří tempo a způsob ukazování tempa (zvuková signalizace, blikání, odpočet, nebo vybrace na telefonu).
-### HS: Zapnutí metronomu
+
+**Parametry**:
+Název parametru   |Typ                                      |Validace     
+------------------|-----------------------------------------|-------------
+Tempo             |Number                                   |0<tempo<300  
+Způsob zobrazení  |"sound","countdown","visual","vibration" |jakákoliv kombinace
+
+**Výstupy**:
+Název výstupu     |Typ            |Popis
+------------------|---------------|---------------
+Tick Stream       |Stream\<bool\> |Stream do kterého je vyslána hodnota true s každým úderem metronomu
+
+### HS: Zobrazení metronomu
+1. Scénář začne když uživatel zobrazí tuto komponentu.
+2. Aplikace zobrazí metronom a k němu příslušející nastavení
+
+### AS01: Zapnutí metronomu
 1. Scénař začne když uživatel klikne na tlačítko "Start"
 2. Aplikace spustí metronom s nastavenými parametry.
  - Aplikace reaguje na změny parametrů okamžitě.
 3. Tlačitko "Start" se změní na tlačítko "Stop" a scénář končí.
 
-### AS01: Vypnutí metronomu
+### AS02: Vypnutí metronomu
 1. Scénař začne když uživatel klikne na tlačítko "Stop"
 2. Aplikace vypne metronom.
 3. Tlačitko "Stop" se změní na tlačítko "Start" a scénář končí.
 
-## UC-02: Výběru akordů
-Případ užití umožní uživateli vyhledávat akordy, přepínat mezi přednastavenými laděními ukulele (sopranové, baritonové) nebo si nastavit svoje vlastní. *Pokud je uživatel přihlášen, pak má možnost si toto nastavení uložit jako svoje výchozí.*
+## UC-02: Výuka akordů
+Případ užití umožní uživateli vyhledávat akordy, vybírat zobrazenou podmnožinu, přepínat mezi přednastavenými laděními ukulele (sopranové, baritonové) nebo si nastavit svoje vlastní. *Pokud je uživatel přihlášen, pak má možnost si toto nastavení uložit jako svoje výchozí.*
 
-### HS: Vyhledání akordu
+**Parametry**:
+Název parametru   |Typ     |Validace     
+------------------|--------|--------
+Vybrané akordy    |Chord[] |X
+Aktualní ladění   |Tone[4] |X
+
+**Výstupy**:
+Název výstupu     |Typ            |Popis
+------------------|---------------|---------------
+
+
+### HS: Zobrazení akordů
+1. Scénář začne po přechodu na stránku s akordy.
+2. Aplikace zobrazí uživateli vyhledávací pole, které se řídí dle **AS01**
+3. Aplikace zobrazí uživateli komponentu nastavování ladění, která se řídí dle **AS02**
+
+### AS01: Vyhledání akordu
 1. Scénář začne, když uživatel klikne do vyhledávacího pole nebo vyhledávací pole získá focus.
 2. Aplikace reaguje na vstup uživatele tak, že po každé změně hodnoty vyfiltruje akordy podle **Alg.1**
 
-### AS01: Přepnutí ladění podle přednastavené hodnoty
+### AS02: Přepnutí ladění podle přednastavené hodnoty
 1. Scénář začne po výběru z nabídky přednastavených hodnot.
 2. Aplikace nastaví toto ladění jako aktualní ladění a scénář končí.
 
@@ -45,10 +77,66 @@ Případ užití umožní uživateli vyhledávat akordy, přepínat mezi předna
 
 
 ## UC-03 Výuka strumming patternů
- 
-## UC-04
+Případ užití umožní uživateli zobrazit uživateli stránku s výukou strumming patternů.
 
-## UC-05: Vyhledávání
+**Parametry**:
+Název parametru   |Typ              |Validace     
+------------------|-----------------|--------
+Vybraný pattern   |StrummingPattern |X
+
+**Výstupy**:
+Název výstupu     |Typ            |Popis
+------------------|---------------|---------------
+
+
+### HS:
+1. Scénář začne po přechodu na stránku s výukou strumming patternů.
+2. Aplikace zobrazí uživateli stránku s výukou strumming patternů.
+3. Aplikace zobrazí uživateli komponentu z **UC-01**.
+  - Pokud dojde k zapnutí/vypnutí metronomu, pak se spouští **AS02**
+5. Aplikace zobrazí uživateli komponentu z **UC-02**.
+
+### AS01: Výběr strumming patternu
+1. Scénář začne když uživatel klikne na dropdown seznamu strumming patternů
+2. Po výběru z dropdownu aplikace aktualizuje aktivní strumming pattern
+3. Jestliže uživatel nepotvrdí výběr, pak aplikace nedělá nic, scénář končí
+ 
+### AS02: Synchronizace a zvýraňování
+1. Pokud došlo k vypnutí metronomu, pak aplikace přestane zvýrazňovat a scénář končí
+2. Jinak aplikace začne zvýrazňovat směr hraní v synchronizaci s metronomem pomocí výstupu **Tick stream**.
+
+## UC-04 Výuka písní
+Případ užití umožní uživateli zobrazovat písně s texty, akordy, metronomem a doporučeným strumming patternem.
+
+**Parametry**:
+Název parametru   |Typ   |Validace     
+------------------|------|--------
+Vybraná píseň     |Song  |X
+Rychlost odsouvání|Number|0<=speed<10
+
+**Výstupy**:
+Název výstupu     |Typ            |Popis
+------------------|---------------|---------------
+
+
+### HS:
+1. Scénář začne po přechodu na stránku písničky.
+2. Aplikace zobrazí komponentu z **UC-03**
+  - Nastaví strumming pattern, akordy a tempo dle písničky a znemožní editaci těchto paramterů.
+3. Aplikace zobrazí text písně a ovládání automatického odsouvání
+
+### AS01: Zapnutí automatického odsouvání
+1. Scénař začne když uživatel klikne na tlačítko "Start".
+2. Aplikace spustí automatické odsouvání s nastaveným parametrem.
+ - Aplikace reaguje na změny parametru okamžitě.
+3. Tlačitko "Start" se změní na tlačítko "Stop" a scénář končí.
+
+### AS02: Vypnutí automatického odsouvání
+1. Scénář začne když  uživatel klikne na tlačítko "Stop".
+2. Aplikace vypne automatické odsouvání.
+3. Tlačítko "Stop" se změní na "Start"
+
+## UC-05 Vyhledávání
 Případ užití umožní uživateli vyhledávat akordy, strumming patterny a písně dle jejich jména nebo autora.
 
 ### HS: Vyhledávání
@@ -68,12 +156,28 @@ Případ užití umožní uživateli vyhledávat akordy, strumming patterny a p�
 5. Pokud uživatel potvrdí vyhledávání (např. zmáčknutím tlačítka *enter*), pak je uživatel přesměrován na stránku vyhledávání a scénář končí.
 
 ### Alg.1
+Viz. **UC-01 Alg.1**
 ### Alg.2
+1. Vrátí strumming patterny k písním vyhledaným pomocí **Alg.3** ve stejném pořadí
+
 ### Alg.3
+1. Vrátí nejlepší výsledky na základě shody textu s jmény písní a jejích autorů
 
 
 ## UC-06: Správa písně
 Případ užití umožňuje moderátorovi vytvořit novou píseň, případně upravit již existující.
-### HS: vytvoření
-### AS01: editace
-### Alg: validace
+### HS: Zobrazení podrobností
+### AS01: Vytvoření
+1. Aplikace zobrazí formulář pro vyplnění vstupních dat.
+2. Jakmile moderátor potvrdí formulář, aplikace validuje data na základě **Alg.1**.
+3. Pokud selže validace, pak je uživatel zobrazena chybová hláška a scénář končí.
+4. Aplikace uloží data.
+   
+### AS02: Editace
+1. Aplikace zobrazí formulář pro vyplnění vstupních dat s předvyplněnými hodnotami podle editované písně.
+2. Jakmile moderátor potvrdí formulář, pak:
+   1. Pokud jsou data nezměněna, pak scénář končí.
+   2. Jinak Aplikace validuje data na základě **Alg.1**.
+3. Pokud selže validace, pak je uživatel zobrazena chybová hláška a scénář končí.
+4. Aplikace uloží data.
+### Alg: Validace
