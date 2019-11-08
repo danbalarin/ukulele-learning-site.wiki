@@ -58,3 +58,6 @@
       - [AS01: Vytvoření](Případy-užití#as01-vytvo%c5%99en%c3%ad)
       - [AS02: Editace](Případy-užití#as02-editace)
       - [Alg: Validace](Případy-užití#alg-validace)
+
+# Zdroje
+http://www.pianovka.cz/data/hn/not/doba.html
