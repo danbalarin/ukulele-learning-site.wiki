@@ -51,10 +51,10 @@ To samé jako přihlášený uživatel, plus možnost editovat písničky (akord
 Případ užití umožňuje uživateli nastavovat parametry metronomu a ovládat ho. Mezi parametry patří tempo a způsob ukazování tempa (zvuková signalizace, blikání, odpočet, nebo vybrace na telefonu).
 
 **Parametry**:
-Název parametru   |Typ                                      |Validace     
-------------------|-----------------------------------------|-------------
-Tempo             |Number                                   |0<tempo<300  
-Způsob zobrazení  |"sound","countdown","visual","vibration" |jakákoliv kombinace
+| Název parametru   | Typ                                      | Validace     |
+| --- | --- | --- |
+| Tempo             | Number                                   | 0<tempo<300  |
+| Způsob zobrazení  | "sound","countdown","visual","vibration" | jakákoliv kombinace |
 
 **Výstupy**:
 Název výstupu     |Typ            |Popis
