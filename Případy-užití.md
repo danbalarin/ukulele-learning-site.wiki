@@ -51,14 +51,16 @@ To samé jako přihlášený uživatel, plus možnost editovat písničky (akord
 Případ užití umožňuje uživateli nastavovat parametry metronomu a ovládat ho. Mezi parametry patří tempo a způsob ukazování tempa (zvuková signalizace, blikání, odpočet, nebo vybrace na telefonu).
 
 **Parametry**:
+
 | Název parametru   | Typ                                      | Validace     |
 | --- | --- | --- |
 | Tempo             | Number                                   | 0<tempo<300  |
 | Způsob zobrazení  | "sound","countdown","visual","vibration" | jakákoliv kombinace |
 
 **Výstupy**:
+
 Název výstupu     |Typ            |Popis
-------------------|---------------|---------------
+---|---------------|---------------
 Tick Stream       |Stream\<bool\> |Stream do kterého je vyslána hodnota true s každým úderem metronomu
 
 ### HS: Zobrazení metronomu
@@ -80,12 +82,14 @@ Tick Stream       |Stream\<bool\> |Stream do kterého je vyslána hodnota true s
 Případ užití umožní uživateli vyhledávat akordy, vybírat zobrazenou podmnožinu, přepínat mezi přednastavenými laděními ukulele (sopranové, baritonové) nebo si nastavit svoje vlastní. *Pokud je uživatel přihlášen, pak má možnost si toto nastavení uložit jako svoje výchozí.*
 
 **Parametry**:
+
 Název parametru   |Typ     |Validace     
 ------------------|--------|--------
 Vybrané akordy    |Chord[] |X
 Aktualní ladění   |Tone[4] |X
 
 **Výstupy**:
+
 Název výstupu     |Typ            |Popis
 ------------------|---------------|---------------
 
@@ -115,11 +119,13 @@ Název výstupu     |Typ            |Popis
 Případ užití umožní uživateli zobrazit uživateli stránku s výukou strumming patternů.
 
 **Parametry**:
+
 Název parametru   |Typ              |Validace     
 ------------------|-----------------|--------
 Vybraný pattern   |StrummingPattern |X
 
 **Výstupy**:
+
 Název výstupu     |Typ            |Popis
 ------------------|---------------|---------------
 
@@ -144,12 +150,14 @@ Název výstupu     |Typ            |Popis
 Případ užití umožní uživateli zobrazovat písně s texty, akordy, metronomem a doporučeným strumming patternem.
 
 **Parametry**:
+
 Název parametru   |Typ   |Validace     
 ------------------|------|--------
 Vybraná píseň     |Song  |X
 Rychlost odsouvání|Number|0<=speed<10
 
 **Výstupy**:
+
 Název výstupu     |Typ            |Popis
 ------------------|---------------|---------------
 
