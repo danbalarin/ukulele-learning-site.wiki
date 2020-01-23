@@ -1,3 +1,5 @@
+# Moved to other repo
+
 Mezi alternativy k mojí práci lze řadit aplikace zabívající se výukou hry na ukulele nebo kytaru, zpěvníky a metronomy.
 
 ## Výuka hry na ukulele
