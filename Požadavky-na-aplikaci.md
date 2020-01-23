@@ -1,3 +1,5 @@
+# Moved to other repo
+
 # Obsah
 - [Obsah](#obsah)
 - [Funkční požadavky](#funk%c4%8dn%c3%ad-po%c5%beadavky)
