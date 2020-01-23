@@ -1,3 +1,5 @@
+# Moved to other repo
+
 # Obsah
 - [Obsah](#obsah)
 - [Uživatelské role](#u%c5%beivatelsk%c3%a9-role)
